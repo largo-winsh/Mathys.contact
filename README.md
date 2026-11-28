@@ -1,12 +1,12 @@
 # Mathys.contact
 
-Personal site for Frédéric Mathys, a senior product leader in AI, security, and trusted technology, based in Lausanne. It supports his search for VP and Head of Product roles.
+Personal site for Frédéric Mathys, a product leader in AI, SaaS, IoT, and cybersecurity, based in Lausanne. He left Nagravision in November 2026 and is available immediately.
 
 ## Structure
 
-The site is a single `index.html`. A hero states who he is and that he is open to roles, then a bento of four tiles: Impact, Building, Community, and About. Each tile opens into a full-page sheet.
+The site is a single `index.html`, plus a portrait, a Court Hub screenshot, and a CV under `cv/`. A hero states who he is and that he is available, then a bento of three tiles: Impact, Building, and About. Each tile opens into a full-page sheet. The club story is a fourth sheet, opened from the Club tab.
 
-The URL hash is the route: `#impact`, `#building`, `#community`, and `#about`. Closing the sheet, or pressing Escape, returns to the overview and clears the hash. Arrow keys move between sheets.
+The URL hash is the route: `#impact`, `#building`, `#about`, and `#community`. Closing the sheet, or pressing Escape, returns to the overview and clears the hash. Arrow keys move between sheets.
 
 ## Technology
 
