@@ -229,6 +229,16 @@ a { color: inherit; }
 .card p { margin: 0 0 14px; max-width: 68ch; }
 .card p:last-child { margin-bottom: 0; }
 .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
+/* Building sheet: the phone column is only as wide as the screenshot, and the links sit with the copy. */
+.build-proof {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  column-gap: 28px;
+  align-items: start;
+}
+.build-proof .shot { width: 220px; max-width: 100%; }
+.build-proof .ticks + .label { margin-top: 16px; }
+.build-proof .links { margin-top: 2px; }
 
 /* Story steps */
 .steps { list-style: none; margin: 0; padding: 0; position: relative; }
@@ -287,6 +297,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "impact impact" "building community" "about about"; }
   .stats { grid-template-columns: 1fr 1fr; }
   .two { grid-template-columns: 1fr; gap: 28px; }
+}
+@media (max-width: 900px) {
+  .build-proof { grid-template-columns: 1fr; row-gap: 20px; }
+  .build-proof .shot { width: min(200px, 64%); }
 }
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
@@ -361,7 +375,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <div class="kpi"><div class="big">1,000+</div><span>players registered</span></div>
       </div>
       <div class="chips"><span class="chip">Multi-tenant SaaS</span><span class="chip">Stripe payments</span><span class="chip">DUPR</span></div>
-      <p class="sub">The first club on it is Lausanne Pickleball.</p>
+      <p class="sub">More than one club uses it. Lausanne Pickleball Club is still the first customer.</p>
       <img class="hub-logo hub-logo-on-light" src="assets/court-hub-logo.png" alt="Court Hub">
       <img class="hub-logo hub-logo-on-dark" src="assets/court-hub-logo-light.png" alt="" aria-hidden="true">
     </button>
@@ -490,7 +504,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <header class="panel-head">
         <span class="kicker">Building</span>
         <h2 id="t-building">Court Hub: a SaaS I founded, designed, and shipped.</h2>
-        <p>A multi-tenant platform for pickleball and other racquet-sports clubs. Clubs pay, players book and pay themselves, and the first club runs on it every week. It is early, and it is a real product.</p>
+        <p>A multi-tenant platform for pickleball and other racquet-sports clubs. Clubs pay, players book and pay themselves. More than one club uses it, and Lausanne Pickleball Club is still the first customer. It is early, and it is a real product.</p>
       </header>
 
       <div class="stats">
@@ -501,10 +515,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       </div>
 
       <article class="card">
-        <div class="two">
-          <div>
-            <img class="shot" src="assets/court-hub.png" alt="Court Hub on a phone: a player’s home screen with the next session and an Open Play registration, 27 of 32 spots filled.">
-          </div>
+        <div class="build-proof">
+          <img class="shot" src="assets/court-hub.png" alt="Court Hub on a phone: a player’s home screen with the next session and an Open Play registration, 27 of 32 spots filled.">
           <div>
             <p class="label">What players and clubs do on it</p>
             <ul class="ticks">
@@ -514,14 +526,15 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
               <li>Payments through Stripe. Data handled under GDPR and the Swiss nFADP.</li>
               <li>A club can start free and pay when players pay online, or move to a monthly plan.</li>
             </ul>
-            <p class="label" style="margin-top:22px">First customer</p>
-            <p>Lausanne Pickleball Club, which I co-founded, runs on Court Hub. Its 210+ players book and pay for two Open Plays a week, typically 18 CHF a session, plus clinics and events. Signup also delivers the club’s WhatsApp invite.</p>
+            <p class="label">First customer</p>
+            <p>Lausanne Pickleball Club, which I co-founded, is still the first customer. Its 210+ players book and pay for two Open Plays a week, typically 18 CHF a session, plus clinics and events. Signup also delivers the club’s WhatsApp invite.</p>
+            <p>A club in Geneva uses Court Hub for every session. A tournament organizer in Phoenix uses it every month.</p>
+            <ul class="links">
+              <li><a href="https://court-hub.app/" target="_blank" rel="noopener noreferrer"><span class="t">Court Hub</span><span class="d">court-hub.app</span></a></li>
+              <li><a href="https://lausannepickleball.ch/" target="_blank" rel="noopener noreferrer"><span class="t">Lausanne Pickleball Club, the first customer</span><span class="d">lausannepickleball.ch</span></a></li>
+            </ul>
           </div>
         </div>
-        <ul class="links">
-          <li><a href="https://court-hub.app/" target="_blank" rel="noopener noreferrer"><span class="t">Court Hub</span><span class="d">court-hub.app</span></a></li>
-          <li><a href="https://lausannepickleball.ch/" target="_blank" rel="noopener noreferrer"><span class="t">Lausanne Pickleball Club, the first club</span><span class="d">lausannepickleball.ch</span></a></li>
-        </ul>
       </article>
 
       <button class="next" data-go="community"><span><small>Next</small><strong>Growing the pickleball community</strong></span><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
