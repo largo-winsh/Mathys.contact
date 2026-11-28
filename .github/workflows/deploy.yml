@@ -33,13 +33,13 @@ jobs:
           esac
           printf 'server_dir=%s\n' "$dir" >> "$GITHUB_OUTPUT"
 
-      - name: Upload site over FTPS
+      - name: Upload site over FTP
         uses: SamKirkland/FTP-Deploy-Action@3a9c65ae0fc12ac924ccef8afc26941cc43aad0b # v4.4.0
         with:
           server: ${{ secrets.FTP_SERVER }}
           username: ${{ secrets.FTP_USERNAME }}
           password: ${{ secrets.FTP_PASSWORD }}
-          protocol: ftps
+          protocol: ftp
           port: 21
           server-dir: ${{ steps.target.outputs.server_dir }}
           exclude: |

@@ -5,7 +5,7 @@ The site is the personal branding prototype.
 
 ## Deploy
 
-Every push to `main` uploads the site to Infomaniak over FTPS on port 21. The workflow can also be started from the Actions tab.
+Every push to `main` uploads the site to Infomaniak over FTP on port 21. The workflow can also be started from the Actions tab. The configured host rejected explicit FTPS (`500 This security scheme is not implemented`), so the upload uses FTP.
 
 Create these repository secrets in Settings → Secrets and variables → Actions. Do not commit the values.
 
