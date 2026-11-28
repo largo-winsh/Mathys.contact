@@ -4,9 +4,9 @@ Personal site for Frédéric Mathys, a product leader in AI, SaaS, IoT, and cybe
 
 ## Structure
 
-The site is a single `index.html`, plus a portrait, the Court Hub logo, a product screenshot, and a CV under `cv/`. A hero places the portrait beside the title, then a bento of four tiles: Impact, Building, Community, and About. Each tile opens into a full-page sheet. The Building card shows the logo; the screenshot stays on the sheet.
+The site is a single `index.html`, plus a portrait, the Court Hub logo, a product screenshot, and a CV under `cv/`. A hero places the portrait beside the title, then a bento of three tiles: Impact, Building, and About. Each tile opens into a full-page sheet. The Building card shows the logo; the screenshot stays on the sheet.
 
-The URL hash is the route: `#impact`, `#building`, `#about`, and `#community`. Closing the sheet, or pressing Escape, returns to the overview and clears the hash. Arrow keys move between sheets.
+The URL hash is the route: `#impact`, `#building`, and `#about`. Closing the sheet, or pressing Escape, returns to the overview and clears the hash. Arrow keys move between sheets.
 
 ## Technology
 
