@@ -83,7 +83,13 @@ a { color: inherit; }
 .btn svg { width: 16px; height: 16px; }
 
 /* Hero */
-.hero { padding: 40px 0 36px; display: grid; gap: 18px; }
+.hero { padding: 28px 0 36px; display: grid; gap: 22px; }
+.hero-top { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
+.hero-copy { display: grid; gap: 16px; justify-items: start; min-width: 0; }
+.hero-photo {
+  width: 220px; height: 220px; border-radius: 36px; object-fit: cover; object-position: center 18%;
+  border: 1px solid var(--rule); box-shadow: var(--shadow);
+}
 .status {
   line-height: 1.4;
   display: inline-flex; align-items: center; gap: 10px; width: fit-content;
@@ -94,26 +100,22 @@ a { color: inherit; }
 @keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(31,157,85,0); } 100% { box-shadow: 0 0 0 0 rgba(31,157,85,0); } }
 .hero h1 {
   font-family: var(--display); font-weight: 800; letter-spacing: -0.03em;
-  font-size: clamp(38px, 6.4vw, 78px); line-height: 1; margin: 0; max-width: 16ch; text-wrap: balance;
+  font-size: clamp(36px, 5.2vw, 68px); line-height: .98; margin: 0; max-width: 14ch; text-wrap: balance;
 }
 .hero h1 em { font-style: normal; color: var(--accent); }
 .hero p { margin: 0; max-width: 68ch; color: var(--muted); font-size: 18px; }
 .hero .brief { color: var(--ink); font-size: 16.5px; max-width: 70ch; }
 .hero a.more { width: fit-content; color: var(--accent); font-weight: 600; text-decoration: none; }
 .hero a.more:hover { text-decoration: underline; }
-.portrait {
-  width: 112px; height: 112px; border-radius: 28px; object-fit: cover; object-position: center 20%;
-  border: 1px solid var(--rule);
-}
 .shot { width: min(220px, 100%); height: auto; display: block; filter: drop-shadow(0 12px 28px rgba(18,22,29,.18)); }
 .build-row { display: flex; gap: 18px; align-items: flex-end; justify-content: space-between; }
 .build-row .shot { width: 132px; flex: none; }
 
 /* Bento */
 .bento {
-  display: grid; gap: 16px; padding-bottom: 56px;
-  grid-template-columns: 1.35fr 0.9fr;
-  grid-template-areas: "impact impact" "building about";
+  display: grid; gap: 16px; padding-bottom: 56px; align-items: start;
+  grid-template-columns: 1.15fr 1fr 0.95fr;
+  grid-template-areas: "impact impact impact" "building community about";
 }
 .tile {
   position: relative; overflow: hidden; isolation: isolate;
@@ -148,10 +150,12 @@ a { color: inherit; }
 .tile .foot { margin-top: auto; }
 
 .big { font-family: var(--display); font-weight: 800; letter-spacing: -0.03em; line-height: .95; font-variant-numeric: tabular-nums; }
-.kpis { display: flex; gap: 28px; flex-wrap: wrap; align-items: flex-end; }
-.kpi .big { font-size: clamp(40px, 5vw, 64px); }
-.kpi .big small { font-size: .5em; letter-spacing: -0.01em; }
-.kpi span { display: block; font-size: 13px; color: var(--muted); margin-top: 6px; max-width: 18ch; line-height: 1.35; }
+.kpis { display: flex; gap: 20px 32px; flex-wrap: wrap; align-items: flex-start; }
+.t-impact .kpis { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px 40px; }
+.kpi { flex: 1 1 0; min-width: 0; }
+.kpi .big { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; }
+.kpi span { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.35; }
+.tile-shot { width: 112px; margin-top: 4px; }
 .kpi.hl .big { color: var(--accent); }
 
 /* Impact mini-timeline */
@@ -270,17 +274,21 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
 @media (max-width: 960px) {
-  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "impact impact" "building about"; }
+  .hero-top { gap: 24px; }
+  .hero-photo { width: 168px; height: 168px; border-radius: 28px; }
+  .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "impact impact" "building community" "about about"; }
   .stats { grid-template-columns: 1fr 1fr; }
   .two { grid-template-columns: 1fr; gap: 28px; }
 }
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
-  .bento { grid-template-columns: 1fr; grid-template-areas: "impact" "building" "about"; }
+  .hero-top { grid-template-columns: 88px 1fr; gap: 14px; align-items: start; }
+  .hero-photo { width: 88px; height: 88px; border-radius: 22px; }
+  .bento { grid-template-columns: 1fr; grid-template-areas: "impact" "building" "community" "about"; }
   .tile { padding: 22px; }
   .card { padding: 22px; }
-  .kpis { gap: 20px; }
-  .hero { padding-top: 20px; }
+  .kpis { gap: 18px 24px; }
+  .hero { padding-top: 12px; }
   .build-row { flex-direction: column; align-items: flex-start; }
   .build-row .shot { width: 148px; }
 }
@@ -306,9 +314,14 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </header>
 
   <section class="hero">
-    <span class="status"><span class="pulse" aria-hidden="true"></span>Available immediately · Geneva–Lausanne, hybrid or remote</span>
-    <h1>I turn deep tech into products people <em>adopt</em>.</h1>
-    <p>Product leader in AI, SaaS, and cybersecurity. Eighteen years taking complex technology from a first idea to a product a customer will pay for. I have owned the P&amp;L. I still ship.</p>
+    <div class="hero-top">
+      <img class="hero-photo" src="assets/frederic-mathys.jpg" alt="Frédéric Mathys">
+      <div class="hero-copy">
+        <span class="status"><span class="pulse" aria-hidden="true"></span>Available immediately · Geneva–Lausanne, hybrid or remote</span>
+        <h1>I turn deep tech into products people <em>adopt</em>.</h1>
+        <p>Product leader in AI, SaaS, and cybersecurity. Eighteen years taking complex technology from a first idea to a product a customer will pay for.</p>
+      </div>
+    </div>
     <p class="brief">I founded Nagra Scout at Kudelski and came back as Senior Director in November 2023, when it still had no commercial traction. I reset the offer. Plume was the first customer, and that deployment extended protection to 30 million subscribers, with 7+ opportunities in advanced stages and 30+ earlier. I left Nagravision in November 2026 and I am available now.</p>
     <a class="more" href="#impact">Read how the first customer happened</a>
   </section>
@@ -319,17 +332,38 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <h2>Founded Nagra Scout, then won its first customer.</h2>
       <div class="foot">
         <div class="kpis">
-          <div class="kpi hl"><div class="big">30M</div><span>subscribers reached through Plume, the first customer</span></div>
-          <div class="kpi"><div class="big">12<small> mo</small></div><span>from idea to MVP</span></div>
+          <div class="kpi hl"><div class="big">30M</div><span>subscribers on the first deployment</span></div>
+          <div class="kpi"><div class="big">12</div><span>months from idea to MVP</span></div>
           <div class="kpi"><div class="big">7+</div><span>advanced-stage opportunities, 30+ earlier</span></div>
         </div>
         <p class="path">2016 invented · 2019–2023 Kudelski IoT · Nov 2023–Nov 2026 Senior Director · available now</p>
       </div>
     </button>
 
+    <button class="tile t-building" data-open="building" aria-label="Open Building">
+      <div class="eyebrow">Building <span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <h2>Court Hub, the SaaS I founded and shipped.</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="big">8</div><span>clubs signed up</span></div>
+        <div class="kpi"><div class="big">1,000+</div><span>players registered</span></div>
+      </div>
+      <div class="chips"><span class="chip">Multi-tenant SaaS</span><span class="chip">Stripe payments</span><span class="chip">DUPR</span></div>
+      <p class="sub">The first club on it is Lausanne Pickleball.</p>
+      <img class="shot tile-shot" src="assets/court-hub.png" alt="Court Hub on a phone: a player’s home screen with the next session and an Open Play registration, 27 of 32 spots filled.">
+    </button>
+
+    <button class="tile t-community" data-open="community" aria-label="Open Community">
+      <div class="eyebrow">Community <span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
+      <h2>Growing the pickleball community.</h2>
+      <p class="sub">Co-founder and co-president of Lausanne Pickleball Club. Open Play on Tuesday and Sunday, in French and English, for every level.</p>
+      <div class="kpis foot">
+        <div class="kpi hl"><div class="big">210+</div><span>players in the club</span></div>
+        <div class="kpi"><div class="big">2×</div><span>sessions a week, booked on Court Hub</span></div>
+      </div>
+    </button>
+
     <button class="tile t-about" data-open="about" aria-label="Open About me">
       <div class="eyebrow">About me <span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      <img class="portrait" src="assets/frederic-mathys.jpg" alt="Frédéric Mathys">
       <h2>Engineer first, product leader since.</h2>
       <p class="sub">From validating pay-TV encryption to owning a product line, with teams in Switzerland, Brazil, and the United States.</p>
       <ul class="facts foot">
@@ -338,22 +372,6 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         <li><span>Based in</span><span>Lausanne</span></li>
         <li><span>Languages</span><span>French native, English fluent</span></li>
       </ul>
-    </button>
-
-    <button class="tile t-building" data-open="building" aria-label="Open Building">
-      <div class="eyebrow">Building <span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></div>
-      <h2>Court Hub, the SaaS I founded and shipped.</h2>
-      <div class="build-row foot">
-        <div>
-          <div class="kpis">
-            <div class="kpi"><div class="big">8</div><span>clubs signed up</span></div>
-            <div class="kpi"><div class="big">1,000+</div><span>players registered</span></div>
-          </div>
-          <div class="chips" style="margin-top:14px"><span class="chip">Multi-tenant SaaS</span><span class="chip">Stripe payments</span><span class="chip">DUPR</span></div>
-          <p class="sub" style="margin-top:12px">Lausanne Pickleball Club, 210+ players, runs on it.</p>
-        </div>
-        <img class="shot" src="assets/court-hub.png" alt="Court Hub on a phone: a player’s home screen with the next session and an Open Play registration, 27 of 32 spots filled.">
-      </div>
     </button>
   </main>
 </div>
@@ -372,8 +390,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       <nav class="tabs" aria-label="Sections">
         <button class="tab" data-go="impact">Impact</button>
         <button class="tab" data-go="building">Building</button>
+        <button class="tab" data-go="community">Community</button>
         <button class="tab" data-go="about">About me</button>
-        <button class="tab" data-go="community">Club</button>
       </nav>
       <button class="close" id="close" aria-label="Close and return to overview">
         <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3l10 10M13 3L3 13"/></svg>
@@ -492,31 +510,48 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
         </ul>
       </article>
 
-      <button class="next" data-go="about"><span><small>Next</small><strong>About me, and what I’m looking for</strong></span><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
+      <button class="next" data-go="community"><span><small>Next</small><strong>Growing the pickleball community</strong></span><span class="open-ic" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button>
     </section>
 
     <!-- COMMUNITY -->
     <section class="panel" data-panel="community">
       <header class="panel-head">
         <span class="kicker">Community</span>
-        <h2 id="t-community">The club that became Court Hub’s first customer.</h2>
-        <p>I co-founded Lausanne Pickleball Club and I am its co-president. The club is the reason Court Hub exists, and it is the live proof that the product runs a real community every week.</p>
+        <h2 id="t-community">Growing the pickleball community.</h2>
+        <p>I co-founded Lausanne Pickleball Club and I am its co-president. It is one of the active clubs in Romandie: a weekly rhythm, a mixed community, and the place Court Hub was built for.</p>
       </header>
 
       <div class="stats">
         <div class="stat"><div class="big">210+</div><span>players</span></div>
-        <div class="stat"><div class="big">2×</div><span>Open Play each week, Tuesday and Sunday</span></div>
+        <div class="stat"><div class="big">2×</div><span>Open Play each week</span></div>
         <div class="stat"><div class="big">18 CHF</div><span>typical Open Play session</span></div>
         <div class="stat"><div class="big">100%</div><span>of booking and payment on Court Hub</span></div>
       </div>
 
       <article class="card">
-        <div class="card-head"><h3>Lausanne Pickleball Club</h3><span class="meta">Co-founder and co-president · Lausanne</span></div>
-        <p>Players create a Court Hub account, book and pay for Open Play, clinics, and events, and get the club’s WhatsApp invite at signup. The club site sends them straight there. New players are welcome at every level. Sessions run at TAN Club Beaulieu.</p>
-        <p>I treat the club as a customer. The product either fills the session or it does not.</p>
+        <div class="two">
+          <div>
+            <div class="card-head"><h3>Lausanne Pickleball Club</h3><span class="meta">Co-founder and co-president</span></div>
+            <p>The club plays at TAN Club Beaulieu, Halle 12, in Lausanne. Beginners and regulars share the same courts. Partners rotate so everyone plays. The community is in French and English.</p>
+            <p>New players create a free Court Hub account, book a session, and get the club’s WhatsApp invite at signup. The club website sends them straight there. There is no mandatory annual fee to play.</p>
+            <p>I welcome people onto court, co-run coached clinics, and keep the week on the calendar. I also treat the club as Court Hub’s first customer. The product either fills the session or it does not.</p>
+          </div>
+          <div>
+            <p class="label">A week at the club</p>
+            <ul class="ticks">
+              <li>Tuesday Open Play, 19:00–21:30.</li>
+              <li>Sunday Funday, 17:00–19:00.</li>
+              <li>18 CHF for a typical Open Play, paid when you book.</li>
+              <li>Coached clinics when they are on the calendar.</li>
+              <li>Outdoor sessions and extras appear the same way.</li>
+              <li>Club teams play in competition.</li>
+            </ul>
+          </div>
+        </div>
         <ul class="links">
           <li><a href="https://lausannepickleball.ch/" target="_blank" rel="noopener noreferrer"><span class="t">Lausanne Pickleball Club</span><span class="d">lausannepickleball.ch</span></a></li>
-          <li><a href="https://court-hub.app/" target="_blank" rel="noopener noreferrer"><span class="t">Book through Court Hub</span><span class="d">court-hub.app</span></a></li>
+          <li><a href="https://court-hub.app/" target="_blank" rel="noopener noreferrer"><span class="t">Book a session on Court Hub</span><span class="d">court-hub.app</span></a></li>
+          <li><a href="https://www.instagram.com/lausannepickleballclub/" target="_blank" rel="noopener noreferrer"><span class="t">Club on Instagram</span><span class="d">@lausannepickleballclub</span></a></li>
         </ul>
       </article>
 
@@ -574,7 +609,7 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
 <script>
 (function () {
-  var order = ["impact", "building", "about", "community"];
+  var order = ["impact", "building", "community", "about"];
   var sheet = document.getElementById("sheet");
   var current = null;
   var lastTile = null;
