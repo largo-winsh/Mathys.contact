@@ -83,11 +83,11 @@ a { color: inherit; }
 .btn svg { width: 16px; height: 16px; }
 
 /* Hero */
-.hero { padding: 28px 0 36px; display: grid; gap: 22px; }
-.hero-top { display: grid; grid-template-columns: auto 1fr; gap: 36px; align-items: center; }
-.hero-copy { display: grid; gap: 16px; justify-items: start; min-width: 0; }
+.hero { padding: 28px 0 36px; display: grid; gap: 22px; justify-items: start; }
+.hero-top { display: flex; align-items: stretch; gap: 36px; width: 100%; }
+.hero-copy { display: grid; gap: 16px; align-content: center; justify-items: start; min-width: 0; flex: 1; }
 .hero-photo {
-  width: 220px; height: 220px; border-radius: 36px; object-fit: cover; object-position: center 18%;
+  flex: none; width: 240px; height: 240px; border-radius: 32px; object-fit: cover; object-position: center 18%;
   border: 1px solid var(--rule); box-shadow: var(--shadow);
 }
 .status {
@@ -155,7 +155,8 @@ a { color: inherit; }
 .kpi { flex: 1 1 0; min-width: 0; }
 .kpi .big { font-size: clamp(36px, 3.6vw, 56px); line-height: 1; }
 .kpi span { display: block; font-size: 13px; color: var(--muted); margin-top: 10px; line-height: 1.35; }
-.tile-shot { width: 112px; margin-top: 4px; }
+.hub-logo { height: 42px; width: auto; max-width: 100%; align-self: flex-start; object-fit: contain; display: block; margin-top: 2px; }
+.hub-logo-on-dark { display: none; }
 .kpi.hl .big { color: var(--accent); }
 
 /* Impact mini-timeline */
@@ -283,9 +284,16 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 ::view-transition-old(card), ::view-transition-new(card) { height: 100%; object-fit: cover; }
 ::view-transition-old(root), ::view-transition-new(root) { animation-duration: .35s; }
 
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) .hub-logo-on-light { display: none; }
+  :root:not([data-theme="light"]) .hub-logo-on-dark { display: block; }
+}
+:root[data-theme="dark"] .hub-logo-on-light { display: none; }
+:root[data-theme="dark"] .hub-logo-on-dark { display: block; }
+
 @media (max-width: 960px) {
   .hero-top { gap: 24px; }
-  .hero-photo { width: 168px; height: 168px; border-radius: 28px; }
+  .hero-photo { border-radius: 28px; }
   .bento { grid-template-columns: 1fr 1fr; grid-template-areas: "impact impact" "building community" "about about"; }
   .stats { grid-template-columns: 1fr 1fr; }
   .two { grid-template-columns: 1fr; gap: 28px; }
@@ -296,8 +304,13 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 }
 @media (max-width: 620px) {
   .wrap { padding: 0 16px; }
-  .hero-top { grid-template-columns: 88px 1fr; gap: 14px; align-items: start; }
-  .hero-photo { width: 88px; height: 88px; border-radius: 22px; }
+  .hero-top { gap: 14px 16px; }
+  .hero-top.stack-deck { display: grid; grid-template-columns: auto 1fr; align-items: center; }
+  .hero-top.stack-deck .hero-copy { display: contents; }
+  .hero-top.stack-deck .hero-photo { grid-area: 1 / 1; }
+  .hero-top.stack-deck h1 { grid-area: 1 / 2; }
+  .hero-top.stack-deck p { grid-column: 1 / -1; }
+  .hero-photo { width: 132px; height: 132px; border-radius: 22px; }
   .bento { grid-template-columns: 1fr; grid-template-areas: "impact" "building" "community" "about"; }
   .tile { padding: 22px; }
   .card { padding: 22px; }
@@ -328,10 +341,10 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
   </header>
 
   <section class="hero">
+    <span class="status"><span class="pulse" aria-hidden="true"></span>Available immediately · Geneva–Lausanne, hybrid or remote</span>
     <div class="hero-top">
       <img class="hero-photo" src="assets/frederic-mathys.jpg" alt="Frédéric Mathys">
       <div class="hero-copy">
-        <span class="status"><span class="pulse" aria-hidden="true"></span>Available immediately · Geneva–Lausanne, hybrid or remote</span>
         <h1>I turn deep tech into products people <em>adopt</em>.</h1>
         <p>Product leader in AI, SaaS, and cybersecurity. Eighteen years taking complex technology from a first idea to a product a customer will pay for.</p>
       </div>
@@ -363,7 +376,8 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       </div>
       <div class="chips"><span class="chip">Multi-tenant SaaS</span><span class="chip">Stripe payments</span><span class="chip">DUPR</span></div>
       <p class="sub">More than one club uses it. Lausanne Pickleball Club is still the first customer.</p>
-      <img class="shot tile-shot" src="assets/court-hub.png" alt="Court Hub on a phone: a player’s home screen with the next session and an Open Play registration, 27 of 32 spots filled.">
+      <img class="hub-logo hub-logo-on-light" src="assets/court-hub-logo.png" alt="Court Hub">
+      <img class="hub-logo hub-logo-on-dark" src="assets/court-hub-logo-light.png" alt="" aria-hidden="true">
     </button>
 
     <button class="tile t-community" data-open="community" aria-label="Open Community">
@@ -717,6 +731,44 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
       t.style.setProperty("--my", (e.clientY - r.top) + "px");
     });
   });
+
+  function fitHero() {
+    var top = document.querySelector(".hero-top");
+    var photo = document.querySelector(".hero-photo");
+    var copy = document.querySelector(".hero-copy");
+    if (!top || !photo || !copy) return;
+    var narrow = window.innerWidth <= 620;
+    top.classList.toggle("stack-deck", narrow);
+    if (narrow) {
+      var h1 = copy.querySelector("h1");
+      var max = Math.min(210, top.clientWidth * 0.5);
+      var best = 132, bestDelta = 1e9;
+      for (var s = 108; s <= max; s += 2) {
+        photo.style.width = s + "px";
+        photo.style.height = s + "px";
+        var delta = Math.abs(h1.getBoundingClientRect().height - s);
+        if (delta < bestDelta) { bestDelta = delta; best = s; }
+      }
+      photo.style.width = best + "px";
+      photo.style.height = best + "px";
+      return;
+    }
+    var cap = 420, floor = 180, size = floor;
+    photo.style.width = size + "px";
+    photo.style.height = size + "px";
+    for (var i = 0; i < 8; i++) {
+      var next = Math.max(floor, Math.min(cap, Math.round(copy.getBoundingClientRect().height)));
+      if (Math.abs(next - size) < 2) { size = next; break; }
+      size = next;
+      photo.style.width = size + "px";
+      photo.style.height = size + "px";
+    }
+    photo.style.width = size + "px";
+    photo.style.height = size + "px";
+  }
+  fitHero();
+  window.addEventListener("resize", fitHero);
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(fitHero);
 
   route();
 })();
