@@ -222,6 +222,12 @@ a { color: inherit; }
 .card .meta { font-family: var(--mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .card p { margin: 0 0 14px; max-width: 68ch; }
 .card p:last-child { margin-bottom: 0; }
+.card .topic + .topic { margin-top: 22px; }
+.card .topic h4 {
+  font-family: var(--mono); font-size: 12px; font-weight: 500; letter-spacing: .08em;
+  text-transform: uppercase; color: var(--accent); margin: 0 0 8px; line-height: 1.4;
+}
+.card .topic p { margin: 0; }
 .two { display: grid; grid-template-columns: 1.1fr 1fr; gap: 40px; align-items: start; }
 /* Building sheet: the phone column is only as wide as the screenshot, and the links sit with the copy. */
 .build-proof {
@@ -459,8 +465,18 @@ footer .wrap { display: flex; justify-content: space-between; gap: 12px; flex-wr
 
       <article class="card">
         <div class="card-head"><h3>AI inside the product: better detection</h3></div>
-        <p>Nagra Scout used AI to see more in the same network data. Anomaly detection flagged IoT devices behaving unusually, and threat-intelligence enrichment put each alert in context. The result: we detected around 50% more anomalies in the network and cut false positives by roughly 7–8%.</p>
-        <p>They used AI tools and models on their own GPUs to build a private threat-intelligence database, so processing stayed fast and private. That work reduced the false-positive rate from 5% to 0.3%. The same infrastructure built a categorization database used for parental-control category filtering.</p>
+        <div class="topic">
+          <h4>Anomaly detection</h4>
+          <p>Nagra Scout used AI to see more in the same network data. Anomaly detection flagged IoT devices behaving unusually, and threat-intelligence enrichment put each alert in context. The result: we detected around 50% more anomalies in the network and cut false positives by roughly 7–8%.</p>
+        </div>
+        <div class="topic">
+          <h4>Threat intelligence database</h4>
+          <p>We used AI tools and models on our own GPUs to build a private threat-intelligence database, so processing stayed fast and private. That work reduced the false-positive rate from 5% to 0.3%.</p>
+        </div>
+        <div class="topic">
+          <h4>Categories database</h4>
+          <p>The same infrastructure built a categorization database used for parental-control category filtering. That filtering covered more than 70 different categories and 45 million websites, with location specifics like Japan.</p>
+        </div>
       </article>
 
       <article class="card">
