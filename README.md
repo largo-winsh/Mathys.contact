@@ -1,6 +1,6 @@
 # Mathys.contact
 
-Personal site for Frédéric Mathys, a product leader in AI, SaaS, IoT, and cybersecurity, based in Lausanne. He left Nagravision in November 2026 and is available immediately.
+Personal site for Frédéric Mathys, a product leader in AI, SaaS, IoT, and cybersecurity, based in Lausanne.
 
 ## Structure
 
